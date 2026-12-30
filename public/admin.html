@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  main { width: min(760px, 100% - 32px); margin: 50px auto 120px; }
+  h2 { font-size: 2rem; margin: 36px 0 16px; }
+  .stack { display: grid; gap: 16px; }
+  .item { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); display: grid; gap: 14px; }
+  .btn { background: var(--card); color: var(--text); }
+  .bar { position: fixed; bottom: 0; left: 0; right: 0; padding: 14px; background: var(--card); border-top: 1px solid var(--line); display: flex; justify-content: center; align-items: center; gap: 14px; }
+  .preview { width: 130px; height: 130px; object-fit: cover; border-radius: 18px; }
+  input[type=color] { height: 50px; padding: 5px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <form id="login" class="stack" hidden>
+    <h2>Admin login</h2>
+    <label>Username<input name="username" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn main">Login</button>
+    <p id="loginError" role="alert"></p>
+  </form>
+  <div id="editor" hidden></div>
+</main>
+<div class="bar" id="bar" hidden>
+  <span id="status" role="status"></span>
+  <button class="btn" id="logout">Logout</button>
+  <button class="btn main" id="save">Save changes</button>
+</div>
+<script src="/admin.js"></script>
+</body>
+</html>
