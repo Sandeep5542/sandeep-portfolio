@@ -11,11 +11,12 @@ document.documentElement.dataset.theme = localStorage.getItem('theme') ||
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
 <div id="progress"></div>
+
 <header class="nav">
   <a class="logo" href="#home">SB<span>.</span></a>
   <nav id="menu">
@@ -31,25 +32,32 @@ document.documentElement.dataset.theme = localStorage.getItem('theme') ||
 </header>
 
 <main>
-  <section class="hero wrap" id="home">
-    <div>
-      <p class="pill"><i></i><span data-f="status">Available for projects</span></p>
-      <h1 data-f="name">Sandeep Kumar Bhatt</h1>
-      <p class="role" data-f="role">Vibe Coder &amp; Class 12 PCM Student</p>
-      <p class="lead" data-f="intro">Building modern web applications with AI-assisted workflows and clean execution.</p>
-<div class="terminal">
-  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-  <span id="typing"></span>
-</div>
-      <div class="buttons">
-        <a class="btn main" href="#contact">Start a project ↗</a>
-        <a class="btn" href="#projects">See my work</a>
-      </div>
+  <section class="hero" id="home">
+    <div class="hero-fx" aria-hidden="true">
+      <i class="blob b1"></i>
+      <i class="blob b2"></i>
+      <i class="blob b3"></i>
     </div>
-    <div class="portrait">
-      <div class="photo" id="photo">SB</div>
-      <span class="tag one">AI-assisted</span>
-      <span class="tag two">Clean code</span>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="pill"><i></i><span data-f="status">Available for projects</span></p>
+        <h1 data-f="name">Sandeep Kumar Bhatt</h1>
+        <p class="role" data-f="role">Vibe Coder &amp; Class 12 PCM Student</p>
+        <p class="lead" data-f="intro">Building modern web applications with AI-assisted workflows and clean execution.</p>
+        <div class="terminal">
+          <span class="tdots"><i></i><i></i><i></i></span>
+          <span class="tcmd" id="typing"></span>
+        </div>
+        <div class="buttons">
+          <a class="btn main" href="#contact">Start a project ↗</a>
+          <a class="btn" href="#projects">See my work</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="photo" id="photo">SB</div>
+        <span class="tag one">AI-assisted</span>
+        <span class="tag two">Clean code</span>
+      </div>
     </div>
   </section>
 
@@ -94,6 +102,6 @@ document.documentElement.dataset.theme = localStorage.getItem('theme') ||
   <span>© <span id="year"></span> <span data-f="name">Sandeep Kumar Bhatt</span></span>
   <a href="#home">Back to top ↑</a>
 </footer>
-<script src="/app.js" defer></script>
+<script src="/app.js?v=3" defer></script>
 </body>
 </html>
