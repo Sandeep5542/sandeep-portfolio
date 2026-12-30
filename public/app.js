@@ -13,6 +13,20 @@ const el = (tag, className, text) => {
 };
 const safeUrl = u => /^(https?:\/\/|\/(?!\/))/i.test(u || '') ? u : '';
 
+function toast(msg) {
+  let t = document.querySelector('.toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.className = 'toast';
+    t.setAttribute('role', 'status');
+    document.body.append(t);
+  }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('show'), 4500);
+}
+
 async function loadContent() {
   const defaults = await (await fetch('/content.json')).json();
   try {
@@ -89,7 +103,7 @@ $('#menu').onclick = () => {
 };
 $('#year').textContent = new Date().getFullYear();
 
-/* ---------- Contact form (mailto) ---------- */
+/* ---------- Contact form (mailto + toast) ---------- */
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
   contactForm.addEventListener('submit', (e) => {
@@ -101,6 +115,7 @@ if (contactForm) {
     if (!name || !message) { alert('Name aur message bharo'); return; }
     const subject = encodeURIComponent('Project enquiry from ' + name);
     const body = encodeURIComponent('Name: ' + name + '\n\nMessage:\n' + message);
+    toast('Email app khul raha hai ✓ Agar na khule to ' + currentContent.email + ' par seedha mail kar de');
     window.location.href = `mailto:${currentContent.email}?subject=${subject}&body=${body}`;
   });
 }
