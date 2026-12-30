@@ -108,7 +108,9 @@ h3 { font-size: 1.6rem; margin-bottom: 12px; }
   background: var(--card); border: 1px solid var(--line);
   border-radius: 26px; padding: 34px; transition: transform .25s, border-color .25s;
 }
-.card:hover { transform: translateY(-6px); border-color: var(--accent); }
+.card{
+  transform-style: preserve-3d; transition: transform .15s ease;
+}
 .card p { color: var(--muted); }
 .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 22px; }
 .project { padding: 0; overflow: hidden; }
