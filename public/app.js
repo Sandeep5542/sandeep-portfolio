@@ -70,11 +70,34 @@ function render(c) {
     return a;
   }));
 
-  $('#contactForm').onsubmit = e => {
+ const form = document.getElementById('contactForm');
+if (form) {
+  form.onsubmit = (e) => {
     e.preventDefault();
-    const f = new FormData(e.target);
-    location.href = `mailto:${c.email}?subject=${encodeURIComponent('Project enquiry from ' + f.get('name'))}&body=${encodeURIComponent(f.get('message'))}`;
+    const data = new FormData(form);
+    const name = (data.get('name') || '').toString().trim();
+    const message = (data.get('message') || '').toString().trim();
+    
+    if (!name || !message) {
+      alert('Please fill name and message');
+      return;
+    }
+    
+    const subject = encodeURIComponent('Project enquiry from ' + name);
+    const body = encodeURIComponent('Name: ' + name + '\n\nMessage:\n' + message);
+    const mailtoLink = `mailto:${c.email}?subject=${subject}&body=${body}`;
+    
+    // ye email app open karega
+    window.location.href = mailtoLink;
+
+    // agar email app open nahi hua to fallback
+    setTimeout(() => {
+      if (document.hasFocus()) {
+        alert('If email app did not open, please email me directly at: ' + c.email);
+      }
+    }, 800);
   };
+}
 }
 
 $('#theme').onclick = () => {
