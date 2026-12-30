@@ -113,7 +113,12 @@ $('#menu').onclick = () => {
   $('#burger').setAttribute('aria-expanded', false);
 };
 $('#year').textContent = new Date().getFullYear();
-
+// Scroll progress
+window.addEventListener('scroll', () => {
+  const winScroll = document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progress').style.width = (winScroll / height) * 100 + "%";
+});
 loadContent().then(render).catch(console.error).finally(() => {
   const observer = new IntersectionObserver(items => items.forEach(i => {
     if (i.isIntersecting) { i.target.classList.add('show'); observer.unobserve(i.target); }
