@@ -119,6 +119,19 @@ window.addEventListener('scroll', () => {
   const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
   document.getElementById('progress').style.width = (winScroll / height) * 100 + "%";
 });
+// Typing effect
+const texts = ["npx create vibe-app --by sandeep", "Building fast. Shipping faster.", "AI + Clean Code = Magic ✨"];
+let ti=0, ci=0, deleting=false;
+const elTyping = document.getElementById('typing');
+function typeLoop(){
+  if(!elTyping) return;
+  const full = texts[ti];
+  elTyping.textContent = deleting ? full.substring(0, ci--) : full.substring(0, ci++);
+  if(!deleting && ci > full.length){ setTimeout(()=> deleting=true, 1500); }
+  else if(deleting && ci < 0){ deleting=false; ti=(ti+1)%texts.length; ci=0; }
+  setTimeout(typeLoop, deleting ? 40 : 90);
+}
+typeLoop();
 loadContent().then(render).catch(console.error).finally(() => {
   const observer = new IntersectionObserver(items => items.forEach(i => {
     if (i.isIntersecting) { i.target.classList.add('show'); observer.unobserve(i.target); }
