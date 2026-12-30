@@ -1,0 +1,22 @@
+{
+  "name": "Sandeep Kumar Bhatt",
+  "role": "Vibe Coder & Class 12 PCM Student",
+  "status": "Available for projects",
+  "intro": "Building modern web applications with AI-assisted workflows and clean execution.",
+  "about": "I'm Sandeep, a vibe coder and Class 12 PCM student. I use AI-assisted workflows to turn ideas into modern, usable websites, with attention to clean design and simple execution.",
+  "location": "Amanganj, Panna, Madhya Pradesh (488441)",
+  "email": "ydsesandeep@outlook.com",
+  "phone": "+91 9183805816",
+  "accent": "#ffb800",
+  "photo": "",
+  "skills": "Web Design, AI Workflows, HTML, CSS, JavaScript, Responsive Design, Cloudflare",
+  "services": [
+    { "title": "Business Websites", "text": "A clear, professional home for your business that works on every screen." },
+    { "title": "Portfolio Websites", "text": "Personal websites that present your work and make it easy to contact you." },
+    { "title": "Web Applications", "text": "Useful web tools built around your idea with modern, AI-assisted workflows." }
+  ],
+  "projects": [
+    { "title": "My Portfolio", "text": "A responsive portfolio with dark mode and a custom admin panel, running on Cloudflare.", "link": "", "image": "" }
+  ],
+  "socials": []
+}
