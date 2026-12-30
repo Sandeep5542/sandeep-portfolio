@@ -138,3 +138,16 @@ loadContent().then(render).catch(console.error).finally(() => {
   }), { threshold: .1 });
   document.querySelectorAll('.reveal').forEach(n => observer.observe(n));
 });
+// 3D Tilt
+document.addEventListener('mousemove', (e)=>{
+  document.querySelectorAll('.card').forEach(card=>{
+    const rect = card.getBoundingClientRect();
+    if(e.clientX > rect.left && e.clientX < rect.right && e.clientY > rect.top && e.clientY < rect.bottom){
+      const x = (e.clientX - rect.left - rect.width/2) / 15;
+      const y = (e.clientY - rect.top - rect.height/2) / 15;
+      card.style.transform = `perspective(800px) rotateY(${x}deg) rotateX(${-y}deg) translateY(-6px)`;
+    } else {
+      card.style.transform = `perspective(800px) rotateY(0) rotateX(0)`;
+    }
+  });
+});
