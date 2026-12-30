@@ -1,1 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandeep Kumar Bhatt | Vibe Coder</title>
+<meta name="description" content="Sandeep Kumar Bhatt builds modern web applications with AI-assisted workflows and clean execution.">
+<script>
+document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+  (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#home">SB<span>.</span></a>
+  <nav id="menu">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="theme" aria-label="Change theme">◐</button>
+    <button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
 
+<main>
+  <section class="hero wrap" id="home">
+    <div>
+      <p class="pill"><i></i><span data-f="status">Available for projects</span></p>
+      <h1 data-f="name">Sandeep Kumar Bhatt</h1>
+      <p class="role" data-f="role">Vibe Coder &amp; Class 12 PCM Student</p>
+      <p class="lead" data-f="intro">Building modern web applications with AI-assisted workflows and clean execution.</p>
+      <div class="buttons">
+        <a class="btn main" href="#contact">Start a project ↗</a>
+        <a class="btn" href="#projects">See my work</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="photo" id="photo">SB</div>
+      <span class="tag one">AI-assisted</span>
+      <span class="tag two">Clean code</span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div id="skills"></div></div>
+
+  <section class="wrap about reveal" id="about">
+    <h2>Idea se<br>live website tak.</h2>
+    <div>
+      <p class="big" data-f="about"></p>
+      <p class="muted">📍 <span data-f="location"></span></p>
+    </div>
+  </section>
+
+  <section class="wrap" id="services">
+    <h2 class="reveal">What I build</h2>
+    <div class="grid" id="serviceList"></div>
+  </section>
+
+  <section class="wrap" id="projects">
+    <h2 class="reveal">Selected work</h2>
+    <div class="projects" id="projectList"></div>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="contact reveal">
+      <div>
+        <h2>Let's build something good.</h2>
+        <p><a id="email"></a></p>
+        <p><a id="phone"></a></p>
+        <div class="socials" id="socials"></div>
+      </div>
+      <form id="contactForm">
+        <label>Your name<input name="name" required></label>
+        <label>Project details<textarea name="message" rows="5" required></textarea></label>
+        <button class="btn dark">Send via email ↗</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© <span id="year"></span> <span data-f="name">Sandeep Kumar Bhatt</span></span>
+  <a href="#home">Back to top ↑</a>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
